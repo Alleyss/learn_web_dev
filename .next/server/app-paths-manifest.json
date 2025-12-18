@@ -1,0 +1,8 @@
+{
+  "/not-found": "app/not-found.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/learn/[slug]/page": "app/learn/[slug]/page.js",
+  "/auth/page": "app/auth/page.js",
+  "/learn/page": "app/learn/page.js",
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js"
+}

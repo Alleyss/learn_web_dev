@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  xp        Int      @default(0)
+  level     Int      @default(1)
+  streak    Int      @default(0)
+  createdAt DateTime @default(now())
+  
+  progress  Progress[]
+}
+
+model Lesson {
+  id          String   @id @default(cuid())
+  slug        String   @unique // e.g. "html-01"
+  title       String
+  type        String   // "html", "css", "js"
+  description String
+  content     String   // The reference code
+  order       Int
+  
+  progress    Progress[]
+}
+
+model Progress {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  score     Int
+  wpm       Int
+  accuracy  Int
+  completedAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  lesson    Lesson   @relation(fields: [lessonId], references: [id])
+
+  @@unique([userId, lessonId])
+}
